@@ -27,12 +27,13 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
 .home header{position:absolute;inset:0 0 auto;width:100%}
 .night{padding-top:80px;background:url(stars.svg) 0 0/800px 600px,linear-gradient(#0e0c26,#1c1744 70%,#2a2059);padding-bottom:84px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,660px);gap:56px;align-items:center;padding-top:26px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:center;padding-top:26px}
 .pitch p{margin-top:20px;color:var(--soft);font-size:19px;max-width:38ch}
 .pitch .soon{color:var(--gold);font-weight:700}
+.room{width:100%;max-width:376px;justify-self:center}
 .stage{background:#0e0c26}
 .stage img{width:100%}
-.talk{position:relative;display:flex;gap:16px;align-items:center;background:#26204f;margin:-34px 28px 0;padding:14px 18px;min-height:88px;--edge:var(--sky)}
+.talk{position:relative;display:flex;gap:16px;align-items:center;background:#26204f;margin-top:18px;padding:14px 18px;min-height:88px;--edge:var(--sky)}
 .talk picture,.result picture{flex:none}
 .talk img{width:60px}
 .talk b{display:block;color:var(--sky);font-size:15px}
@@ -121,7 +122,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   .wide{display:none}
   .story ol,.duo{grid-template-columns:minmax(0,1fr)}
   .bolt>div{margin-left:0}
-  .talk{margin:14px 4px 0}
   .grow{gap:12px}
   .grow button{font-size:16px}
   .sheet{padding:20px 16px}
