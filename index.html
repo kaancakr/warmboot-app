@@ -19,12 +19,12 @@
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="night">
     <header class="wrap">
       <a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">Warm Boot</a>
       <nav aria-label="Main"><a class="wide" href="#job">Try a job</a><a class="wide" href="#story">Story</a><a href="support/">Support</a></nav>
     </header>
-    <main id="main">
+  <main id="main">
+  <div class="night">
     <section class="wrap hero">
       <div class="pitch">
         <h1>It's 2 a.m. Your AI says it's sure.</h1>
@@ -94,7 +94,7 @@
         <h3>BOLT</h3>
         <p>Fast and sure of itself. Ships first, double-checks later.</p>
         <dl><div><dt>Speed</dt><dd>x1.15</dd></div><div><dt>Errors</dt><dd>x1.4</dd></div><div><dt>Per day</dt><dd>$15</dd></div></dl>
-        <blockquote data-says="bolt">Nothing on fire. I checked twice, which is new for me.</blockquote>
+        <blockquote aria-live="polite" data-says="bolt">Nothing on fire. I checked twice, which is new for me.</blockquote>
         <button type="button" data-ask="bolt">Ask BOLT how it's going</button>
       </div></div>
       <div class="sage"><div>
@@ -102,7 +102,7 @@
         <h3>SAGE</h3>
         <p>Calm and careful. Slower, but it rarely gets things wrong.</p>
         <dl><div><dt>Speed</dt><dd>x1</dd></div><div><dt>Errors</dt><dd>x0.7</dd></div><div><dt>Per day</dt><dd>$30</dd></div></dl>
-        <blockquote data-says="sage">All is calm. A good moment to look at the board.</blockquote>
+        <blockquote aria-live="polite" data-says="sage">All is calm. A good moment to look at the board.</blockquote>
         <button type="button" data-ask="sage">Ask SAGE how it's going</button>
       </div></div>
     </div>

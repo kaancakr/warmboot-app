@@ -25,7 +25,8 @@ nav{display:flex;gap:26px}
 nav a{color:var(--ink);line-height:44px;text-decoration:none;font-weight:600}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
 
-.night{background:url(stars.svg) 0 0/800px 600px,linear-gradient(#0e0c26,#1c1744 70%,#2a2059);padding-bottom:84px}
+.home header{position:absolute;inset:0 0 auto;width:100%}
+.night{padding-top:80px;background:url(stars.svg) 0 0/800px 600px,linear-gradient(#0e0c26,#1c1744 70%,#2a2059);padding-bottom:84px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,660px);gap:56px;align-items:center;padding-top:26px}
 .pitch p{margin-top:20px;color:var(--soft);font-size:19px;max-width:38ch}
 .pitch .soon{color:var(--gold);font-weight:700}
@@ -82,6 +83,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .duo dd{font-size:26px;font-weight:800;line-height:1.2}
 .duo blockquote{font-weight:700;font-size:20px;line-height:1.35;min-height:82px}
 [data-ask]{background:#1d1740;color:#fff}
+.duo :focus-visible,.dawn>.wrap :focus-visible{outline-color:#1d1740}
 
 .events{background:#5b2f72;padding-block:clamp(64px,8vw,112px)}
 .events ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;margin-top:38px}
