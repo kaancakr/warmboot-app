@@ -1,5 +1,5 @@
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(img/nunito-800.woff2) format("woff2")}
-:root{color-scheme:dark;--ink:#fff;--soft:#d3ccf4;--bar:#1e1740;--card:#2a2154;--raised:#40368a;--amber:#ffc65c;--sky:#8fe3ff;--mint:#7fe8a2;--dark:#1b1236}
+:root{color-scheme:dark;--page:1280px;--ink:#fff;--soft:#d3ccf4;--bar:#1e1740;--card:#2a2154;--raised:#40368a;--amber:#ffc65c;--sky:#8fe3ff;--mint:#7fe8a2;--dark:#1b1236}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;background:#150f3c;scroll-padding-top:90px}
@@ -8,7 +8,7 @@ main{background:linear-gradient(#150f3c,#1d1450 18%,#2d1c6b 38%,#4a2780 58%,#743
 h1,h2,h3,h4,p,ul,ol,dl,dd,blockquote{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3,.brand,.strip p{font-family:Nunito,ui-rounded,system-ui,sans-serif;font-weight:800;text-wrap:balance}
-h1{font-size:clamp(42px,5.4vw,78px);line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(42px,5vw,72px);line-height:1.02;letter-spacing:-.02em}
 h2{font-size:clamp(32px,4vw,54px);line-height:1.06;letter-spacing:-.015em}
 h3{font-size:22px;line-height:1.25}
 a{color:var(--sky)}
@@ -17,11 +17,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min
 video,img{display:block;max-width:100%;height:auto}
 /* Where a phone saves power and holds the films, their still pictures stand without Safari's play button. */
 video::-webkit-media-controls-start-playback-button{display:none!important}
-.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:max(20px,4vw)}
+.wrap{width:100%;max-width:var(--page);margin-inline:auto;padding-inline:max(20px,4vw)}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:16px;top:16px;background:var(--amber);color:var(--dark);padding:10px 16px;border-radius:12px;z-index:9}
 
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(20px,4vw,calc(50vw - 640px + 4vw));margin-bottom:-76px}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(20px,4vw,calc(50vw - var(--page)/2 + 4vw));margin-bottom:-76px}
 .brand{flex:none;white-space:nowrap;display:flex;align-items:center;gap:12px;color:var(--ink);font-size:21px;text-decoration:none;background:rgba(30,23,64,.88);border-radius:15px;padding:2px 16px 2px 2px}
 .brand img{flex:none;border-radius:12px}
 nav{display:flex;gap:6px;align-items:center}
@@ -30,16 +30,19 @@ nav a{color:var(--ink);line-height:44px;padding-inline:12px;text-decoration:none
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .clock{font-weight:700;font-size:15px;color:var(--amber);min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
 
-/* Its height follows its width, so that the shop stays clear of the words. */
-.hero{position:relative;min-height:min(100vh,900px,58vw);display:flex;align-items:center;overflow:hidden}
-.scene-wide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,15,60,.95),rgba(21,15,60,.9) 38%,rgba(21,15,60,.72) 46%,rgba(21,15,60,0) 56%),linear-gradient(0deg,#19114a,rgba(25,17,74,0) 14%)}
+/* The shop stands at 72 % of the film and so at 72 % of any window; the height follows the width, which keeps it clear of the words. */
+.hero{position:relative;min-height:min(100vh,900px,55vw);overflow:hidden}
+.scene-wide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#19114a,rgba(25,17,74,0) 14%),radial-gradient(38% 46% at 24% 76%,rgba(25,17,74,.62),rgba(25,17,74,0))}
+/* The moon stays left of the words, where the window has room for it. */
+.hero::before{content:"";position:absolute;z-index:1;top:212px;left:calc(50vw - var(--page)/2 + 4vw - 190px);width:100px;height:100px;border-radius:50%;background:linear-gradient(#fff3cf,#ffdfa0);box-shadow:0 0 90px 34px rgba(191,166,255,.38);display:none}
 .scene-tall{display:none}
-.pitch{position:relative;z-index:1;width:100%;max-width:1280px;margin-inline:auto;padding:96px max(20px,4vw) 70px}
+.pitch{position:relative;z-index:1;width:100%;max-width:var(--page);margin-inline:auto;padding:clamp(112px,9.4vw,168px) max(20px,4vw) 40px}
+.pitch h1{max-width:6.3em}
 .pitch>*{max-width:560px}
-.pitch p{margin-top:22px;font-size:20px;max-width:30em;width:min(100%,440px);color:#ece8ff}
-.pitch .soon{display:inline-block;width:auto;margin-top:30px;background:var(--amber);color:var(--dark);font-weight:800;padding:14px 24px;border-radius:18px}
-.pitch .free{margin-top:12px;font-size:16px;color:var(--soft)}
+.pitch p{margin-top:22px;font-size:20px;width:min(100%,400px,33vw);color:#ece8ff;text-wrap:pretty}
+.pitch .soon{display:inline-block;width:auto;margin-top:28px;background:var(--amber);color:var(--dark);font-weight:800;padding:14px 24px;border-radius:18px}
+.pitch .free{margin-top:12px;font-size:16px;color:var(--ink)}
 
 .frame{border-radius:34px;overflow:hidden;background:var(--bar);box-shadow:0 30px 70px rgba(8,4,30,.45)}
 .frame video{width:100%}
@@ -141,11 +144,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .doc .note{color:var(--soft)}
 .doc [aria-current]{color:var(--amber)}
 
-@media(max-width:1100px){
+@media(min-width:1700px){
+  :root{--page:1440px}
+  h1{font-size:80px}
+  .hero::before{display:block}
+  .pitch p{width:440px}
+}
+@media(max-width:1180px){
   .hero{display:block;min-height:0;overflow:visible}
   .scene-wide,.hero::after{display:none}
-  .scene-tall{display:block;width:100%;height:min(111vw,680px);object-fit:cover;object-position:50% 82%;margin-top:6px;-webkit-mask:linear-gradient(transparent,#000 16%,#000 90%,transparent);mask:linear-gradient(transparent,#000 16%,#000 90%,transparent)}
+  .pitch h1{max-width:none}
+  .scene-tall{display:block;width:100%;height:min(111vw,max(680px,68vw));object-fit:cover;object-position:50% 82%;margin-top:6px;-webkit-mask:linear-gradient(transparent,#000 16%,#000 90%,transparent);mask:linear-gradient(transparent,#000 16%,#000 90%,transparent)}
   .pitch{padding:104px max(20px,4vw) 0}
+  .pitch p{width:min(100%,440px)}
 }
 @media(max-width:960px){
   .room,.job,.pick .wrap{grid-template-columns:minmax(0,1fr)}
