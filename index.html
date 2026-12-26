@@ -2,137 +2,142 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Warm Boot: a cozy startup sim for iPhone</title>
-  <meta name="description" content="Run a tiny cybersecurity startup from your bedroom, with an AI that is fast, helpful and sometimes wrong. A free pixel-art game for iPhone.">
+  <meta name="description" content="Run a tiny cybersecurity startup from your bedroom, with an AI that is fast, helpful and sometimes wrong. A free game for iPhone.">
   <link rel="canonical" href="https://kaancakr.github.io/warmboot-app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Warm Boot: a cozy startup sim for iPhone">
   <meta property="og:description" content="Run a tiny cybersecurity startup with an AI that is fast, helpful and sometimes wrong.">
   <meta property="og:url" content="https://kaancakr.github.io/warmboot-app/">
-  <meta property="og:image" content="https://kaancakr.github.io/warmboot-app/assets/share.png">
-  <meta name="theme-color" content="#151232">
+  <meta property="og:image" content="https://kaancakr.github.io/warmboot-app/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A small shop called Warm Boot on a street at night, with BOLT, SAGE and the team in front of it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#150f3c">
   <link rel="icon" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/site.css">
 </head>
-<body class="home">
-  <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap">
-      <a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">Warm Boot</a>
-      <nav aria-label="Main"><a class="wide" href="#job">Try a job</a><a class="wide" href="#story">Story</a><a href="support/">Support</a></nav>
-    </header>
-  <main id="main">
-  <div class="night">
-    <section class="wrap hero">
-      <div class="pitch">
-        <h1>It's 2 a.m. Your AI says it's sure.</h1>
-        <p>Warm Boot is a pixel-art game about running a tiny cybersecurity startup from your bedroom. Take the jobs, decide how much the AI does, and grow until someone wants to buy the whole thing.</p>
-        <p class="soon">Coming soon to iPhone. Free, with no ads and no purchases.</p>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="./"><img src="assets/icon.png" width="44" height="44" alt="">Warm Boot</a>
+  <nav aria-label="Main"><a class="wide" href="#job">Try a job</a><a class="wide" href="#story">Story</a><a class="wide" href="#street">Screens</a><a href="support/">Support</a><span class="clock" aria-hidden="true">2:13 AM</span></nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <video class="film scene-wide" src="assets/film/hero.mp4" poster="assets/film/hero.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="pitch">
+      <h1>It's 2 a.m. Your AI says it's sure.</h1>
+      <p>Warm Boot is a cozy game about running a tiny cybersecurity startup from your bedroom. Take the jobs, decide how much the AI does, and grow until someone wants to buy the whole thing.</p>
+      <p class="soon">Coming soon to iPhone</p>
+      <p class="free">Free. No ads, no purchases.</p>
+    </div>
+    <video class="film scene-tall" src="assets/film/hero_tall.mp4" poster="assets/film/hero_tall.webp" width="900" height="1000" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </section>
+
+  <section class="wrap room" id="office">
+    <div class="tell">
+      <h2>One desk, one cat, room for four more</h2>
+      <p>The office is alive. People walk over for coffee, stop at the window and take a break on the sofa. Fill it one hire at a time.</p>
+      <div class="grow" role="group" aria-label="Grow the office"><button type="button" aria-pressed="true">First night</button><button type="button" aria-pressed="false">First hires</button><button type="button" aria-pressed="false">Full house</button></div>
+      <div class="window"><img src="assets/img/bust_bolt.webp" width="132" height="146" alt=""><div><b>BOLT</b><p id="line" aria-live="polite">All quiet, boss. I'm warmed up and ready when you are.</p></div></div>
+    </div>
+    <div class="frame office">
+      <video class="film" data-stage="0" src="assets/film/office1.mp4" poster="assets/film/office1.webp" width="880" height="1000" muted loop playsinline preload="none" aria-label="A bedroom office at night: one desk, BOLT next to it, and a cat asleep on a beanbag."></video>
+      <video class="film" data-stage="1" src="assets/film/office2.mp4" poster="assets/film/office2.webp" width="880" height="1000" muted loop playsinline preload="none" aria-label="The same room with two people hired and a better coffee machine." hidden></video>
+      <video class="film" data-stage="2" src="assets/film/office3.mp4" poster="assets/film/office3.webp" width="880" height="1000" muted loop playsinline preload="none" aria-label="The room full: four people at their desks and a glowing server rack." hidden></video>
+    </div>
+  </section>
+
+  <div class="lights" aria-hidden="true"></div>
+
+  <section class="wrap job" id="job">
+    <div class="tell">
+      <h2>Every job is the same question: how much AI?</h2>
+      <p>More of it is faster. It also leaves risk and tech debt behind, and you find out days after the client has paid. Go on, take this one.</p>
+    </div>
+    <div class="result" aria-live="polite">
+      <div data-result="ask"><video class="film" src="assets/film/signs.mp4" poster="assets/film/signs.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><p>Pick one to see how it could go.</p></div>
+      <div data-result="none" hidden><video class="film" src="assets/film/pays.mp4" poster="assets/film/pays.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><p><b>Day 2.</b> Delivered, $1,117 in the bank. Slow, but clean.</p></div>
+      <div data-result="assist" hidden><video class="film" src="assets/film/pays.mp4" poster="assets/film/pays.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><p><b>Day 1.</b> Delivered, $1,117 in the bank. A little tech debt stays in the code.</p></div>
+      <div data-result="full" hidden><video class="film" src="assets/film/pays.mp4" poster="assets/film/pays.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><p><b>Before lunch.</b> Delivered, $1,117 in the bank. That was easy.</p></div>
+      <div data-result="bug" hidden><video class="film" src="assets/film/bug.mp4" poster="assets/film/bug.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><p><b>Day 4.</b> Landing page audit is back with a bug. Funny thing: Full AI felt so fast.</p></div>
+    </div>
+    <div class="sheet">
+      <div class="card"><h3>Landing page audit</h3><p class="meta">Brightkettle Cafe <b>$1,117</b> due day 3</p><p>The homepage is lovely and loads from six strangers' servers. Find out which ones matter.</p></div>
+      <h4>AI</h4>
+      <div class="modes" role="group" aria-label="How much AI">
+        <button type="button" data-mode="none" aria-pressed="false"><i></i><span><b class="chip">No AI</b><small>risk 2%</small></span><strong>1.2 days</strong></button>
+        <button type="button" data-mode="assist" aria-pressed="false"><i></i><span><b class="chip sky">AI assist</b><small>risk 4%, a little debt</small></span><strong>0.8 days</strong></button>
+        <button type="button" data-mode="full" aria-pressed="false"><i></i><span><b class="chip amber">Full AI</b><small>risk 13%, more debt</small></span><strong>0.3 days</strong></button>
       </div>
-      <div class="room">
-        <div class="stage px">
-          <div data-stage="0"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/office_1.png"><img src="assets/art/office_1.webp" width="188" height="270" alt="A bedroom office at night: one desk, BOLT next to it, and a cat asleep on a beanbag."></picture></div>
-          <div data-stage="1" hidden><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/office_2.png"><img src="assets/art/office_2.webp" width="188" height="270" alt="The same room with two people hired and a better coffee machine."></picture></div>
-          <div data-stage="2" hidden><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/office_3.png"><img src="assets/art/office_3.webp" width="188" height="270" alt="The room full: four people at their desks, a glowing server rack, and the cat back on the sofa."></picture></div>
-        </div>
-        <div class="talk px">
-          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/ai_bolt_hello.png"><img src="assets/art/ai_bolt_hello.webp" width="24" height="24" alt=""></picture>
-          <p><b>BOLT</b><span id="line" aria-live="polite">All quiet, boss. I'm warmed up and ready when you are.</span></p>
-        </div>
-        <div class="grow" role="group" aria-label="Grow the office">
-          <button type="button" aria-pressed="true">First night</button><button type="button" aria-pressed="false">First hires</button><button type="button" aria-pressed="false">Full house</button>
-        </div>
+      <p class="fine">One way it can go. In the game, the risk is rolled for every job.</p>
+    </div>
+  </section>
+
+  <section class="wrap story" id="story">
+    <h2>How it starts</h2>
+    <ol>
+      <li><video class="film" src="assets/film/client.mp4" poster="assets/film/client.webp" width="800" height="760" muted loop playsinline preload="none" aria-label="You, tired, behind a laptop in a client's meeting room at sunset."></video><p>Six years of pentests, all by hand. New client, same scans, same 80-page report nobody reads.</p></li>
+      <li><video class="film" src="assets/film/home.mp4" poster="assets/film/home.webp" width="800" height="760" muted loop playsinline preload="none" aria-label="You at home at night, a script on the screen and a light bulb over your head."></video><p>Tonight it clicks: script the boring parts and sell the results as a service.</p></li>
+      <li><video class="film" src="assets/film/boot.mp4" poster="assets/film/boot.webp" width="800" height="760" muted loop playsinline preload="none" aria-label="BOLT comes out of a big monitor in a dark room."></video><p>Boot OK! Hand me the scans, you handle the clients. Let's turn this desk into a company.</p></li>
+    </ol>
+  </section>
+
+  <section class="pick" id="ai">
+    <div class="wrap">
+      <div class="frame duo">
+        <video class="film" data-voice="bolt" src="assets/film/pick_bolt.mp4" poster="assets/film/pick_bolt.webp" width="1440" height="1080" muted loop playsinline preload="none" aria-label="BOLT awake in the light, SAGE asleep beside it."></video>
+        <video class="film" data-voice="sage" src="assets/film/pick_sage.mp4" poster="assets/film/pick_sage.webp" width="1440" height="1080" muted loop playsinline preload="none" aria-label="SAGE awake in the light, BOLT asleep beside it." hidden></video>
       </div>
-    </section>
+      <div class="tell">
+        <h2>Pick your co-worker</h2>
+        <div class="voices" role="group" aria-label="Your AI"><button type="button" data-pick="bolt" aria-pressed="true">BOLT</button><button type="button" data-pick="sage" aria-pressed="false">SAGE</button></div>
+        <div data-about="bolt"><p>Fast and sure of itself. Ships first, double-checks later.</p><dl><div><dt>Speed</dt><dd>x1.15</dd></div><div><dt>Errors</dt><dd>x1.4</dd></div><div><dt>Per day</dt><dd>$15</dd></div></dl></div>
+        <div data-about="sage" hidden><p>Calm and careful. Slower, but it rarely gets things wrong.</p><dl><div><dt>Speed</dt><dd>x1</dd></div><div><dt>Errors</dt><dd>x0.7</dd></div><div><dt>Per day</dt><dd>$30</dd></div></dl></div>
+        <blockquote id="says" aria-live="polite">Nothing on fire. I checked twice, which is new for me.</blockquote>
+        <button class="ask" type="button">Ask how it's going</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap events">
+    <h2>Then the days start happening</h2>
+    <ul>
+      <li><video class="film" src="assets/film/joins.mp4" poster="assets/film/joins.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><h3>Someone joins</h3><p>Their CV says they can sleep anywhere except near a blinking light.</p></li>
+      <li><video class="film" src="assets/film/pays.mp4" poster="assets/film/pays.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><h3>A client pays</h3><p>Rent is safe for a few more days.</p></li>
+      <li><video class="film" src="assets/film/bug.mp4" poster="assets/film/bug.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><h3>A bug comes back</h3><p>You shipped it days ago. The fix is on you, and it is free.</p></li>
+      <li><video class="film" src="assets/film/breach.mp4" poster="assets/film/breach.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><h3>You get breached</h3><p>Reputation drops, the fine is real and the good candidates go quiet.</p></li>
+      <li><video class="film" src="assets/film/signs.mp4" poster="assets/film/signs.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><h3>A buyer signs</h3><p>They read everything you left in the code first.</p></li>
+      <li><video class="film" src="assets/film/broke.mp4" poster="assets/film/broke.webp" width="760" height="600" muted loop playsinline preload="none" aria-hidden="true"></video><h3>The money runs out</h3><p>One rescue loan. After that, the door closes.</p></li>
+    </ul>
+  </section>
+
+  <section class="street" id="street">
+    <div class="wrap head"><h2>From 2 a.m. to sunrise</h2><div class="steps"><button type="button" data-step="-1" aria-label="Back along the street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-step="1" aria-label="On along the street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="walk" tabindex="0" role="region" aria-label="Six screens of the game along a street at night">
+      <div class="strip"><img src="assets/img/street.webp" width="3960" height="1434" alt="Six phones standing in a street, among BOLT, SAGE, a bug, the team, Mina the baker and the buyer. The sky goes from night to sunrise." loading="lazy">
+        <p>It's 2 a.m. Your AI says it's sure</p><p>How much of the job does AI do?</p><p>Pick a co-worker: fast or careful</p><p>Read odd CVs, hire good people</p><p>Own up, or hope nobody notices?</p><p>Sell it, or keep the company?</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="dawn">
+  <div class="wrap">
+    <img src="assets/img/cat.webp" width="560" height="480" alt="A dark cat asleep on a warm laptop." loading="lazy">
+    <div>
+      <h2>Good morning. You still have a company.</h2>
+      <p>Time stops when you close the game, so nothing falls apart while you sleep. It plays offline, needs no account and collects no data.</p>
+      <p>For iPhone with iOS 17 or later, in English.</p>
+    </div>
   </div>
-
-  <section class="job" id="job">
-    <div class="wrap split">
-      <div>
-        <h2>Every job is the same question: how much AI?</h2>
-        <p>More of it is faster. It also leaves risk and tech debt behind, and you find out days after the client has paid. Go on, take this one.</p>
-      </div>
-      <div class="sheet px">
-        <h3>Landing page audit</h3>
-        <p class="meta">Brightkettle Cafe &middot; $1,117 &middot; due day 3</p>
-        <p>The homepage is lovely and loads from six strangers' servers. Find out which ones matter.</p>
-        <div class="modes" role="group" aria-label="How much AI">
-          <button type="button" data-mode="none"><b>No AI</b><span>1.2 days</span><span>risk 2%</span></button>
-          <button type="button" data-mode="assist"><b>AI assist</b><span>0.8 days</span><span>risk 4%</span></button>
-          <button type="button" data-mode="full"><b>Full AI</b><span>0.3 days</span><span>risk 13%</span></button>
-        </div>
-        <div class="result" aria-live="polite">
-          <div data-result="ask"><p>Pick one to see how it could go.</p></div>
-          <div data-result="none" hidden><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/cash_in.png"><img src="assets/art/cash_in.webp" width="12" height="12" alt="" loading="lazy"></picture><p><b>Day 2.</b> Delivered, $1,117 in the bank. Slow, but clean.</p></div>
-          <div data-result="assist" hidden><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/cash_in.png"><img src="assets/art/cash_in.webp" width="12" height="12" alt="" loading="lazy"></picture><p><b>Day 1.</b> Delivered, $1,117 in the bank. A little tech debt stays in the code.</p></div>
-          <div data-result="full" hidden><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/cash_in.png"><img src="assets/art/cash_in.webp" width="12" height="12" alt="" loading="lazy"></picture><p><b>Before lunch.</b> Delivered, $1,117 in the bank. That was easy.</p></div>
-          <div data-result="bug" hidden><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/bug_found.png"><img src="assets/art/bug_found.webp" width="12" height="12" alt="" loading="lazy"></picture><p><b>Day 4.</b> Landing page audit is back with a bug. Funny thing: Full AI felt so fast.</p></div>
-        </div>
-        <p class="fine">One way it can go. In the game, the risk is rolled for every job.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="story" id="story">
-    <div class="wrap">
-      <h2>How it starts</h2>
-      <ol>
-        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/story_client.png"><img class="px" src="assets/art/story_client.webp" width="240" height="150" alt="You at a client office at sunset, behind a laptop and a thick report." loading="lazy"></picture><p>Six years of pentests, all by hand. New client, same scans, same 80-page report nobody reads.</p></li>
-        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/story_home.png"><img class="px" src="assets/art/story_home.webp" width="240" height="150" alt="You at home at night in front of a script on a big screen." loading="lazy"></picture><p>Tonight it clicks: script the boring parts and sell the results as a service.</p></li>
-        <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/story_boot_bolt.png"><img class="px" src="assets/art/story_boot_bolt.webp" width="240" height="150" alt="BOLT, a small robot face, coming online on the screen." loading="lazy"></picture><p>Boot OK! Hand me the scans, you handle the clients. Let's turn this desk into a company.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="ais">
-    <h2 class="wrap">Pick your co-worker</h2>
-    <div class="duo">
-      <div class="bolt"><div>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/ai_bolt_hello.png"><img src="assets/art/ai_bolt_hello.webp" width="24" height="24" alt="BOLT waving" loading="lazy"></picture>
-        <h3>BOLT</h3>
-        <p>Fast and sure of itself. Ships first, double-checks later.</p>
-        <dl><div><dt>Speed</dt><dd>x1.15</dd></div><div><dt>Errors</dt><dd>x1.4</dd></div><div><dt>Per day</dt><dd>$15</dd></div></dl>
-        <blockquote aria-live="polite" data-says="bolt">Nothing on fire. I checked twice, which is new for me.</blockquote>
-        <button type="button" data-ask="bolt">Ask BOLT how it's going</button>
-      </div></div>
-      <div class="sage"><div>
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/ai_sage_hello.png"><img src="assets/art/ai_sage_hello.webp" width="24" height="24" alt="SAGE waving" loading="lazy"></picture>
-        <h3>SAGE</h3>
-        <p>Calm and careful. Slower, but it rarely gets things wrong.</p>
-        <dl><div><dt>Speed</dt><dd>x1</dd></div><div><dt>Errors</dt><dd>x0.7</dd></div><div><dt>Per day</dt><dd>$30</dd></div></dl>
-        <blockquote aria-live="polite" data-says="sage">All is calm. A good moment to look at the board.</blockquote>
-        <button type="button" data-ask="sage">Ask SAGE how it's going</button>
-      </div></div>
-    </div>
-  </section>
-
-  <section class="events">
-    <div class="wrap">
-      <h2>Then the days start happening</h2>
-      <ul><li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/new_hire.png"><img src="assets/art/new_hire.webp" width="12" height="12" alt="" loading="lazy"></picture><h3>Someone joins</h3><p>Their CV says they can sleep anywhere except near a blinking light.</p></li><li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/cash_in.png"><img src="assets/art/cash_in.webp" width="12" height="12" alt="" loading="lazy"></picture><h3>A client pays</h3><p>Rent is safe for a few more days.</p></li><li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/bug_found.png"><img src="assets/art/bug_found.webp" width="12" height="12" alt="" loading="lazy"></picture><h3>A bug comes back</h3><p>You shipped it days ago. The fix is on you, and it is free.</p></li><li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/security_incident.png"><img src="assets/art/security_incident.webp" width="24" height="24" alt="" loading="lazy"></picture><h3>You get breached</h3><p>Reputation drops, the fine is real and the good candidates go quiet.</p></li><li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/company_sold.png"><img src="assets/art/company_sold.webp" width="24" height="24" alt="" loading="lazy"></picture><h3>A buyer signs</h3><p>They read everything you left in the code first.</p></li><li><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/art/bankrupt.png"><img src="assets/art/bankrupt.webp" width="24" height="24" alt="" loading="lazy"></picture><h3>The money runs out</h3><p>One rescue loan. After that, the door closes.</p></li></ul>
-    </div>
-  </section>
-
-  <section class="screens">
-    <h2 class="wrap">On your iPhone</h2>
-    <ul tabindex="0" aria-label="Screenshots"><li><img src="assets/screen-take.jpg" width="440" height="956" alt="Pick how much of the job the AI does." loading="lazy"><p>Pick how much of the job the AI does.</p></li><li><img src="assets/screen-hire.jpg" width="440" height="956" alt="Read odd CVs. Hire the good ones." loading="lazy"><p>Read odd CVs. Hire the good ones.</p></li><li><img src="assets/screen-story.jpg" width="440" height="956" alt="Own up to a bug, or hope nobody notices." loading="lazy"><p>Own up to a bug, or hope nobody notices.</p></li><li><img src="assets/screen-offer.jpg" width="440" height="956" alt="Sell the company, or keep it." loading="lazy"><p>Sell the company, or keep it.</p></li></ul>
-  </section>
-  </main>
-
-  <div class="dawn">
-    <div class="wrap">
-      <img class="cat px" src="assets/art/cat.png" width="48" height="48" alt="An orange cat asleep on a laptop.">
-      <div>
-        <h2>Good morning. You still have a company.</h2>
-        <p>Time stops when you close the game, so nothing falls apart while you sleep. It plays offline, needs no account and collects no data.</p>
-        <p>For iPhone with iOS 17 or later, in English.</p>
-      </div>
-    </div>
-    <div class="city" aria-hidden="true"></div>
-    <footer><div class="wrap"><span>Made by <a href="https://kaancakr.github.io/portfolio/">Eren Kaan Çakır</a></span><nav aria-label="Footer"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav></div></footer>
-  </div>
-  <script src="assets/site.js"></script>
+  <footer><div class="wrap"><span>Made by <a href="https://kaancakr.github.io/portfolio/">Eren Kaan Çakır</a></span><nav aria-label="Footer"><a href="support/">Support</a><a href="privacy/">Privacy</a></nav></div></footer>
+</div>
+<script src="assets/site.js"></script>
 </body>
 </html>
